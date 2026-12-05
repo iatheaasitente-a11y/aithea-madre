@@ -1,15 +1,14 @@
 # Pendientes
 
-Lista corta de lo que falta. Cuando algo se termine, se mueve a un apunte en el historial del [README](../README.md) y se actualiza el documento que corresponda.
+Lista corta de lo que falta. Cuando algo se termine, se mueve a un apunte en el historial del [README](../README.md) y se actualiza el documento que corresponda. Revisado el 5-12-2026.
 
 - [ ] Hacer **privado** este repositorio (ahora es público y describe la red de casa).
-- [ ] En **win2** (`desktop-21gtfc0`): reiniciar (o reinstalar Tailscale) hasta que salga de «NoState», y entonces **copiar la clave SSH** del Acer.
-- [ ] Cambiar la **contraseña local temporal** de los usuarios Windows por una fuerte y, cuando las claves funcionen en las dos máquinas, poner `PasswordAuthentication no` en `sshd_config`.
-- [ ] Anotar CPU y RAM de **los dos Windows**.
-- [ ] Confirmar **qué Windows** tiene la GTX 1060 y Ollama (`win1` / `desktop-6n2o00q` o `win2` / `desktop-21gtfc0`).
-- [ ] Dejar funcionando el **acceso remoto a Ollama**: `OLLAMA_HOST=0.0.0.0`, regla de cortafuegos TCP 11434 solo desde `100.64.0.0/10`, reiniciar Ollama y comprobar con `netstat` que escucha en `0.0.0.0:11434`. Luego, desde el Acer: `curl http://NOMBRE:11434/api/tags`.
-- [ ] Entender por qué **win1** va por **relé** (~110 ms) y, si está en la misma casa, intentar un camino directo. También: por qué win2 no alcanzaba el puerto 22 de win1.
-- [ ] Terminar de comprobar `~/oficina.sh` y el alias `win2` cuando Tailscale en win2 esté bien.
-- [ ] Volver a mirar el controlador NVIDIA (en noviembre era 560.94) y si Ollama usa CUDA o Vulkan.
+- [ ] Cambiar la **contraseña local temporal** de los usuarios Windows por una fuerte y, como el acceso con clave ya funciona en win1 y en win2, poner `PasswordAuthentication no` en `sshd_config`.
+- [ ] Anotar CPU y RAM de **win1**, y CPU, RAM y gráfica de **win2** (el comprobador de `aithea` las enseña; aún no están copiadas aquí).
+- [ ] Entender por qué **win1** iba por **relé** el 2-12 (~110 ms) y, si está en la misma casa, intentar un camino directo. No se ha vuelto a medir.
+- [ ] Llaves SSH **entre** win1 y win2, y de win1 hacia el Acer: solo con el sí de Thea (hoy el camino comprobado es Acer → win1 y Acer → win2).
+- [ ] Instalar Heimdall en win1 (el código está en el repo `heimdall`; el script de `aithea` lo deja con `-ConHeimdall`).
 
-Ya hecho (2 de diciembre de 2026, noche): hardware del Acer; usuario SSH de win2 (`alex`); SSH con clave a win1.
+Ya hecho (5 de diciembre de 2026): win1 es la máquina de la GPU y de Ollama; Ollama responde desde el Acer; SSH con clave a win1 y a win2; win2 está en Tailscale (ya no está en «NoState»); `qwen3:4b` al 100 % en la GPU (controlador 582.78).
+
+Ya hecho (2 de diciembre de 2026, noche): hardware del Acer; servidor SSH en los dos Windows; SSH con clave a win1.

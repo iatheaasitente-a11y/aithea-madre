@@ -1,15 +1,15 @@
 # Acceso SSH
 
-Desde el Acer se puede abrir una terminal en cada Windows a través de Tailscale, por SSH. El puerto 22 solo se acepta desde la red Tailscale, no desde Internet.
+Desde el Acer se puede abrir una terminal en cada Windows a través de Tailscale, por SSH. El puerto 22 solo se acepta desde la red Tailscale, no desde Internet. En este documento solo se usan los nombres `acer`, `win1` y `win2`. El usuario de cada máquina está en el alias SSH del Acer (`~/.ssh/config`), no se escribe aquí.
 
-## Estado actual (2 de diciembre de 2026, noche)
+## Estado actual (5 de diciembre de 2026)
 
-| Alias | Máquina | Usuario | SSH desde el Acer |
-|---|---|---|---|
-| `win1` | `desktop-6n2o00q` | `alvaro` (Administradores) | **Funciona con clave**, sin pedir contraseña |
-| `win2` | `desktop-21gtfc0` | `alex` (administrador) | Servidor instalado, pero **aún no tiene la clave** del Acer (el fichero de claves solo tiene líneas de ejemplo). Además Tailscale en win2 está en «NoState»: hay que reiniciar o reinstalarlo antes de copiar la clave por la red |
+| Nombre | SSH desde el Acer |
+|---|---|
+| `win1` | **Funciona con clave**, sin pedir contraseña |
+| `win2` | **Funciona con clave**. El 4-12 se cortó por timeout en el puerto 22; Thea volvió a entrar el 5-12. En el Acer quedó `ServerAliveInterval 30` para evitar cortes |
 
-También se vio que **win2 no alcanzaba el puerto 22 de win1** (la conexión hizo timeout). El camino que sí funciona hoy es **Acer → win1**.
+El camino **entre** win1 y win2 (y de win1 hacia el Acer) no se da por hecho: esas llaves solo se crean con el sí de Thea. El 2-12, win2 no alcanzaba el puerto 22 de win1 (timeout).
 
 ## Qué hay instalado en los dos Windows
 
@@ -22,44 +22,34 @@ También se vio que **win2 no alcanzaba el puerto 22 de win1** (la conexión hiz
 
 ## Claves (no contraseñas en este repo)
 
-En Windows, si el usuario es administrador, OpenSSH no usa `C:\Users\...\ .ssh\authorized_keys`, sino este fichero:
+En Windows, si el usuario es administrador, OpenSSH no usa la carpeta `.ssh` de ese usuario, sino este fichero:
 
 ```
 C:\ProgramData\ssh\administrators_authorized_keys
 ```
 
-En **win1** ese fichero ya tiene la clave pública del Acer. Los permisos se dejaron solo para **Administradores** y **SYSTEM** (con `icacls`). Si otros usuarios pueden leer o escribir ese fichero, OpenSSH ignora las claves.
-
-En **win2** ese fichero todavía tiene solo líneas de ejemplo (no hay una clave real). Copiarla está *pendiente*.
+En **win1** y en **win2** ese fichero ya tiene la clave pública del Acer. Los permisos se dejaron solo para **Administradores** y **SYSTEM** (con `icacls`). Si otros usuarios pueden leer o escribir ese fichero, OpenSSH ignora las claves.
 
 La clave privada se queda en el Acer (`~/.ssh/`), nunca en este repositorio.
 
-### Cómo se copió la clave a win1, y el plan para win2
+### Cómo se copió la clave
 
 En el Acer hay un script de ayuda, `~/copiar-clave.sh` (lo escribió Claude Code). Hace esto: se conecta con `ssh -t`, hace una copia de seguridad del fichero de claves (extensión `.bak`), escribe la clave, ajusta los permisos (`icacls`) y reinicia `sshd`.
 
-Para **win2**, cuando Tailscale vuelva a funcionar, el plan es:
-
-1. En el Acer, servir solo la clave **pública** un momento, por Tailscale:
-   ```bash
-   python -m http.server 8000
-   ```
-2. En win2, descargarla con `Invoke-WebRequest` y ponerla en `administrators_authorized_keys`, con los mismos permisos que en win1.
-
-Ese plan necesita que Tailscale en win2 esté bien (después del reinicio o de reinstalarlo). Ver [red-tailscale.md](red-tailscale.md).
+Ese plan ya se usó en win1. En win2, cuando Tailscale estuvo bien, se copió la clave (el detalle del 2-12, cuando Tailscale estaba en «NoState», está en el historial del [README](../README.md)).
 
 ### Contraseña temporal (cambiarla)
 
 En los dos Windows se puso una **contraseña local débil y temporal**, solo para poder copiar la clave la primera vez. **No se escribe aquí.**
 
-Cuando el acceso con clave funcione en las dos máquinas:
+Como el acceso con clave ya funciona en las dos máquinas, queda pendiente (con el sí de Thea):
 
-1. Cambia esa contraseña por una **fuerte**.
-2. En `C:\ProgramData\ssh\sshd_config` pon `PasswordAuthentication no` y reinicia `sshd`, para que ya no se pueda entrar con contraseña.
+1. Cambiar esa contraseña por una **fuerte**.
+2. En `C:\ProgramData\ssh\sshd_config` poner `PasswordAuthentication no` y reiniciar `sshd`, para que ya no se pueda entrar con contraseña.
 
 ## Desde el Acer
 
-El alias `win1` ya está en `~/.ssh/config` y apunta a `desktop-6n2o00q`. El de `win2` se está dejando listo para cuando esa máquina esté alcanzable:
+Los alias `win1` y `win2` están en `~/.ssh/config`:
 
 ```bash
 ssh win1
@@ -72,6 +62,12 @@ El cliente SSH del Acer puede avisar que no usa un intercambio de claves *post-q
 
 ```
 WarnWeakCrypto no-pq-kex
+```
+
+Para evitar cortes por inactividad, en el mismo `Host *` o en `Host win1 win2`:
+
+```
+ServerAliveInterval 30
 ```
 
 ## Sesión tmux «oficina»
