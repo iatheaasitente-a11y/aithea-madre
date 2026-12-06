@@ -11,15 +11,15 @@ Está escrita para leerla con calma. Si un dato aún no está confirmado, aparec
 - **acer** (Arch Linux) es la **consola**: Claude Code, `~/aithea` y la sesión tmux `oficina`. No tiene Ollama. Hardware: Ryzen 5 5500U, 7,1 GB de RAM, gráficos Radeon integrados.
 - **win1** (Windows) es el **servidor**: tiene la **GTX 1060 de 6 GB** y **Ollama 0.40.16** (11 modelos). El SSH con clave desde el Acer funciona. Ollama **responde desde el Acer** (`curl http://win1:11434/api/version`). El 5-12, `qwen3:4b` corría al 100 % en la GPU (controlador NVIDIA 582.78).
 - **win2** (Windows) es un **nodo de trabajo**. Thea indica que tiene RAM de sobra, así que los agentes se pueden repartir entre win1 y win2. El SSH con clave desde el Acer funciona (el 4-12 hubo un corte por timeout; Thea volvió a entrar el 5-12). CPU, RAM exacta y gráfica **aún no están anotadas** (las enseña el comprobador de `aithea`).
-- Los tres están en la misma cuenta de Tailscale. También hay dos móviles: `iphone-11` y `redmi-15c`.
+- Los tres están en la misma cuenta de Tailscale. También hay dos móviles: `móvil 1` y `móvil 2`.
 
 ```mermaid
 flowchart LR
   acer["acer\nArch Linux, consola"]
   win1["win1\nWindows, GPU, Ollama"]
   win2["win2\nWindows, nodo de trabajo"]
-  tel1["iphone-11"]
-  tel2["redmi-15c"]
+  tel1["móvil 1"]
+  tel2["móvil 2"]
   acer --- win1
   acer --- win2
   acer --- tel1
