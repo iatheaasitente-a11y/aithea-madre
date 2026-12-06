@@ -21,8 +21,8 @@ Tailscale une tus ordenadores y móviles como si estuvieran en la misma red priv
 | `acer` | Portátil Arch Linux, consola | — |
 | `win1` | Windows, servidor (GPU y Ollama). SSH con clave OK | El 2-12 llegaba por un **relé** de Tailscale (DERP en Madrid), unos **110 ms**. No se ha vuelto a medir el camino. Un relé funciona, pero es más lento que un camino directo |
 | `win2` | Windows, nodo de trabajo. SSH con clave OK | **En la red** (el 5-12 se entra por SSH). El 2-12 estuvo en «NoState / Tailscale is starting»; eso ya está resuelto |
-| `iphone-11` | iPhone | En la misma cuenta |
-| `redmi-15c` | Redmi | En la misma cuenta |
+| `móvil 1` | Móvil | En la misma cuenta |
+| `móvil 2` | Móvil | En la misma cuenta |
 
 Un camino «directo» es mejor (más rápido y no pasa por servidores de Tailscale). Si win1 está en la misma casa que el Acer y aun así usa relé, conviene revisar el cortafuegos o la red de ese Windows.
 
