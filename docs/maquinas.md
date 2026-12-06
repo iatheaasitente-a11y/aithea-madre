@@ -34,7 +34,7 @@ Nodo de trabajo. Thea indica que tiene RAM de sobra; los números exactos de pro
 
 ## Móviles
 
-`iphone-11` y `redmi-15c` están en la misma cuenta de Tailscale. No corren la oficina; sirven para llegar a la red desde el teléfono.
+`móvil 1` y `móvil 2` están en la misma cuenta de Tailscale. No corren la oficina; sirven para llegar a la red desde el teléfono.
 
 ## Cómo completar lo pendiente
 
