@@ -2,13 +2,13 @@
 
 Desde el Acer se puede abrir una terminal en cada Windows a través de Tailscale, por SSH. El puerto 22 solo se acepta desde la red Tailscale, no desde Internet. En este documento solo se usan los nombres `acer`, `win1`, `win2` y `win3`. El usuario de cada máquina está en el alias SSH del Acer (`~/.ssh/config`), no se escribe aquí.
 
-## Estado actual (7 de diciembre de 2026)
+## Estado actual (7 de diciembre de 2026, noche)
 
 | Nombre | SSH desde el Acer |
 |---|---|
 | `win1` | **Funciona con clave**, sin pedir contraseña |
 | `win2` | **Funciona con clave**. El 4-12 se cortó por timeout en el puerto 22; Thea volvió a entrar el 5-12. En el Acer quedó `ServerAliveInterval 30` para evitar cortes |
-| `win3` | **Pendiente.** El alias se añadirá cuando se sepa el nombre de Tailscale y el usuario de Windows. Plantilla abajo, solo con placeholders |
+| `win3` | **Funciona**, todavía con contraseña. Falta copiar la clave del Acer (con el sí de Thea). El alias `Host win3` ya está en el Acer |
 
 El camino **entre** los Windows (y de un Windows hacia el Acer) no se da por hecho: esas llaves solo se crean con el sí de Thea. El 2-12, win2 no alcanzaba el puerto 22 de win1 (timeout).
 
@@ -21,7 +21,7 @@ El camino **entre** los Windows (y de un Windows hacia el Acer) no se da por hec
 2. El servicio `sshd` arranca solo (inicio automático).
 3. Regla de cortafuegos llamada **SSH Tailscale**: tráfico **TCP puerto 22**, solo desde el rango de Tailscale `100.64.0.0/10`.
 
-En win3 estos pasos se hacen una vez, en esa máquina, y luego se copia la clave del Acer (con el sí de Thea), igual que en win1 y win2.
+En win3 estos pasos ya se hicieron. Queda copiar la clave del Acer, igual que en win1 y win2.
 
 ## Claves (no contraseñas en este repo)
 
@@ -43,23 +43,25 @@ Ese plan ya se usó en win1. En win2, cuando Tailscale estuvo bien, se copió la
 
 ### Contraseña temporal (cambiarla)
 
-En win1 y win2 se puso una **contraseña local débil y temporal**, solo para poder copiar la clave la primera vez. **No se escribe aquí.**
+En win1 y win2 se puso una **contraseña local débil y temporal**, solo para poder copiar la clave la primera vez. **No se escribe aquí.** En win3 también se entra todavía con contraseña.
 
-Como el acceso con clave ya funciona en esas dos máquinas, queda pendiente (con el sí de Thea):
+Como el acceso con clave ya funciona en win1 y win2, queda pendiente (con el sí de Thea):
 
-1. Cambiar esa contraseña por una **fuerte**.
-2. En `C:\ProgramData\ssh\sshd_config` poner `PasswordAuthentication no` y reiniciar `sshd`, para que ya no se pueda entrar con contraseña.
+1. Copiar la clave a win3 y comprobar que entra sin contraseña.
+2. Cambiar las contraseñas temporales por una **fuerte**.
+3. En `C:\ProgramData\ssh\sshd_config` poner `PasswordAuthentication no` y reiniciar `sshd`, para que ya no se pueda entrar con contraseña.
 
 ## Desde el Acer
 
-Los alias `win1` y `win2` están en `~/.ssh/config`:
+Los alias `win1`, `win2` y `win3` están en `~/.ssh/config`:
 
 ```bash
 ssh win1
 ssh win2
+ssh win3
 ```
 
-Cuando win3 esté en la red, se añade este bloque (solo placeholders; se sustituyen en el Acer, no en este repo):
+Plantilla del bloque de win3 (solo placeholders; los valores reales están en el Acer, no en este repo):
 
 ```
 Host win3
@@ -68,17 +70,15 @@ Host win3
   ServerAliveInterval 30
 ```
 
-Luego, desde el Acer: `ssh win3`.
-
 ### Aviso de «post-quantum» (no es un error)
 
-El cliente SSH del Acer puede avisar que no usa un intercambio de claves *post-quantum*, porque el OpenSSH de Windows es más antiguo. **No es grave**: la conexión sigue siendo usable. Para silenciar el aviso, en `~/.ssh/config`, dentro de `Host win1 win2` (y `win3` cuando exista):
+El cliente SSH del Acer puede avisar que no usa un intercambio de claves *post-quantum*, porque el OpenSSH de Windows es más antiguo. **No es grave**: la conexión sigue siendo usable. Para silenciar el aviso, en `~/.ssh/config`, dentro de `Host win1 win2 win3`:
 
 ```
 WarnWeakCrypto no-pq-kex
 ```
 
-Para evitar cortes por inactividad, en el mismo `Host *` o en `Host win1 win2`:
+Para evitar cortes por inactividad, en el mismo `Host *` o en `Host win1 win2 win3`:
 
 ```
 ServerAliveInterval 30
@@ -86,15 +86,22 @@ ServerAliveInterval 30
 
 ## Sesión tmux «oficina»
 
-En el Acer se usa **tmux** (varias terminales en una ventana) con una sesión llamada `oficina`. Hoy hay **tres paneles**: a la izquierda el Acer; a la derecha, SSH a win1 y a win2. Cuando win3 esté listo se puede añadir otro panel, sin mezclar la instalación con la parte del Acer.
+En el Acer se usa **tmux** (varias terminales en una ventana) con una sesión llamada `oficina`. Hay **cuatro paneles** en mosaico: el Acer, y SSH a win1, win2 y win3.
 
-El arranque previsto es el script `~/oficina.sh`.
+El arranque está en el repo `aithea`: `infra/acer/oficina.sh`. Alias (una vez, en el Acer):
+
+```bash
+echo "alias oficina='bash ~/aithea-instalar/infra/acer/oficina.sh'" >> ~/.bashrc && source ~/.bashrc
+```
 
 Para volver a una sesión que ya estaba abierta:
 
 ```bash
-tmux attach -t oficina
+oficina
+# o: tmux attach -t oficina
 ```
+
+Si estás dentro de tmux, sal antes con `Ctrl+b` y luego `d`.
 
 ### Copiar y pegar en tmux
 
