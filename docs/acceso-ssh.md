@@ -86,7 +86,7 @@ ServerAliveInterval 30
 
 ## Sesión tmux «oficina»
 
-En el Acer se usa **tmux** (varias terminales en una ventana) con una sesión llamada `oficina`. Hay **cuatro paneles** en mosaico: el Acer, y SSH a win1, win2 y win3.
+En el Acer se usa **tmux** (varias terminales en una ventana) con una sesión llamada `oficina`. Hay **cinco paneles** en mosaico: el Acer (libre), Claude Code, y SSH a win1, win2 y win3.
 
 El arranque está en el repo `aithea`: `infra/acer/oficina.sh`. Alias (una vez, en el Acer):
 
