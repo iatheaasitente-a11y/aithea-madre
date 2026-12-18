@@ -17,7 +17,13 @@ Primero se prueba con el chat ID de Thea y después se cambia al de Bruno.
   `docker build -t heimdall:local $HOME\aithea\repos\heimdall`.
 - Un bot de Telegram **nuevo** para Bruno (token de @BotFather). No reutilices el token
   de Heimdall: dos bots con el mismo token chocan (error 409).
-- Esta carpeta en win1, desde la rama `feat/bot-hermes-bruno` de `aithea-madre`.
+- Esta carpeta en win1, desde la rama `feat/bot-hermes-bruno` de `aithea-madre`:
+  ```powershell
+  cd $HOME\aithea\repos
+  if (-not (Test-Path aithea-madre)) { gh repo clone iatheaasitente-a11y/aithea-madre }
+  git -C aithea-madre fetch origin
+  git -C aithea-madre switch feat/bot-hermes-bruno
+  ```
 
 ## Paso 1. Crear `C:\oficina\secretos\bruno.env` en win1
 
@@ -41,7 +47,7 @@ Guarda como texto sin formato (codificación ANSI o UTF-8).
 ## Paso 2. Crear el usuario «Bruno» en la base de datos aislada
 
 ```powershell
-cd <carpeta>\aithea-madre\bots\bruno
+cd $HOME\aithea\repos\aithea-madre\bots\bruno
 docker compose -p hermes-bruno run --rm --no-deps hermes-bruno sh -c 'echo /salir | python -m app.chatbot --database "$HEIMDALL_DATABASE" --nombre Bruno'
 ```
 
