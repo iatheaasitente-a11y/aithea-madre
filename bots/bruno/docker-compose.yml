@@ -1,0 +1,69 @@
+# Hermes: bot de hábitos y escritura diaria de Bruno, en win1 (Madre).
+# Usa el mismo código que Heimdall (imagen local heimdall:local), pero está
+# totalmente separado: su propio contenedor, su propia base de datos, su propio
+# fichero de secretos y su propia red. No toca el Heimdall de Thea ni la oficina.
+#
+# Uso (PowerShell, desde bots\bruno de aithea-madre), ver README.md:
+#   docker compose -p hermes-bruno up -d
+#   docker compose -p hermes-bruno ps
+#   docker compose -p hermes-bruno logs --tail 50 hermes-bruno
+#
+# Imagen: heimdall:local ya se construye en win1 con el compose de la oficina
+# (aithea/infra/docker/win1, "docker compose up -d --build"). Aquí NO se construye
+# ni se descarga: pull_policy "never" falla con un aviso claro si no existe.
+# Si faltara, constrúyela una sola vez:
+#   docker build -t heimdall:local $HOME\aithea\repos\heimdall
+
+name: hermes-bruno
+
+services:
+  hermes-bruno:
+    image: heimdall:local
+    pull_policy: never
+    container_name: hermes-bruno
+    command: ["python", "-m", "app.bot_telegram"]
+    restart: unless-stopped
+
+    # Secretos de Bruno: SOLO en este fichero local de win1, fuera de todo repo.
+    env_file:
+      - path: C:/oficina/secretos/bruno.env
+        required: true
+    environment:
+      HEIMDALL_DATABASE: /app/data/heimdall.sqlite3
+      HEIMDALL_LLM: ${HEIMDALL_LLM:-ollama}
+      # Ollama corre en Windows, fuera de Docker (igual que en Heimdall). Se lee OLLAMA_DOCKER y no
+      # OLLAMA_HOST: en win1 Windows tiene OLLAMA_HOST=0.0.0.0:11434 y Compose la pondría aquí (P71-docker).
+      HEIMDALL_OLLAMA_URL: ${OLLAMA_DOCKER:-http://host.docker.internal:11434}
+      HEIMDALL_MODELO_TEXTO: ${HEIMDALL_MODELO_TEXTO:-qwen3:4b}
+      HEIMDALL_LLM_TIMEOUT: ${HEIMDALL_LLM_TIMEOUT:-120}
+      TZ: Europe/Madrid
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    # Misma caja cerrada que Heimdall en aithea/infra/docker/win1.
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+
+    # Sin puertos publicados: el bot solo sale hacia Telegram (y Ollama del propio win1).
+    volumes:
+      # Base de datos propia de Bruno. Nunca el volumen heimdall-datos de Thea.
+      - hermes_bruno_datos:/app/data
+    networks:
+      - hermes_bruno_red
+
+# Red propia de este proyecto compose: no se une a la red de la oficina
+# (win1_default), así que no ve panel, vigilante, colmena ni heimdall.
+networks:
+  hermes_bruno_red:
+    name: hermes_bruno_red
+
+volumes:
+  hermes_bruno_datos:
+    name: hermes_bruno_datos
