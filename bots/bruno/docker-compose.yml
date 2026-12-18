@@ -31,8 +31,9 @@ services:
     environment:
       HEIMDALL_DATABASE: /app/data/heimdall.sqlite3
       HEIMDALL_LLM: ${HEIMDALL_LLM:-ollama}
-      # Ollama corre en Windows, fuera de Docker (igual que en Heimdall).
-      HEIMDALL_OLLAMA_URL: ${OLLAMA_HOST:-http://host.docker.internal:11434}
+      # Ollama corre en Windows, fuera de Docker (igual que en Heimdall). Se lee OLLAMA_DOCKER y no
+      # OLLAMA_HOST: en win1 Windows tiene OLLAMA_HOST=0.0.0.0:11434 y Compose la pondría aquí (P71-docker).
+      HEIMDALL_OLLAMA_URL: ${OLLAMA_DOCKER:-http://host.docker.internal:11434}
       HEIMDALL_MODELO_TEXTO: ${HEIMDALL_MODELO_TEXTO:-qwen3:4b}
       HEIMDALL_LLM_TIMEOUT: ${HEIMDALL_LLM_TIMEOUT:-120}
       TZ: Europe/Madrid
