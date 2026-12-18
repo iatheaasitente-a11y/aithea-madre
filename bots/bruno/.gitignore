@@ -1,0 +1,4 @@
+# Secretos de Bruno: nunca en el repo
+bruno.env
+*.env
+!bruno.env.example
