@@ -38,7 +38,7 @@ class TestCajaAislada(unittest.TestCase):
     def test_secretos_fuera_del_repo(self):
         for compose in COMPOSES:
             datos = yaml.safe_load(compose.read_text(encoding="utf-8"))
-            for nombre, s in datos["services"].items():
+            for s in datos["services"].values():
                 with self.subTest(bot=compose.parent.name):
                     for env in s.get("env_file", []):
                         ruta = env["path"] if isinstance(env, dict) else env
