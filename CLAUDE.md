@@ -1,6 +1,6 @@
 # aithea-madre · reglas para agentes
 
-- **Qué es:** el compose y la documentación de los bots aislados (Hermes de Bruno y los que vengan), que usan la imagen `heimdall:local`. Aquí no hay código de la aplicación: el código vive en `heimdall`.
+- **Qué es:** el compose y la documentación de los bots aislados (Hermes y los que vengan), que usan la imagen `heimdall:local`. Aquí no hay código de la aplicación: el código vive en `heimdall`.
 - **Solo Thea fusiona** (P84). Las PR van en borrador con el «Informe para Thea».
 - **Cada bot es una caja cerrada:**
   - su propio contenedor, volumen de datos, red y token;

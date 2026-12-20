@@ -4,8 +4,8 @@
 
 | Carpeta | Qué hay |
 |---|---|
-| [`bots/bruno/`](bots/bruno/) | **Hermes**, el bot de hábitos y escritura diaria de Bruno |
-| [`bots/_plantilla/`](bots/_plantilla/) | La plantilla estándar para un bot nuevo |
+| [`bots/bruno/`](bots/bruno/) | **Hermes**, el bot de hábitos y escritura diaria de un familiar |
+| [`plantilla-bot/`](plantilla-bot/) | La plantilla estándar para un bot nuevo, con `verificar_bot.py` (comprobación en solo lectura) |
 | [`docs/`](docs/) | Arquitectura, ROADMAP, hardware y software |
 | [`tests/`](tests/) | Tests de que cada bot cumple la caja aislada |
 

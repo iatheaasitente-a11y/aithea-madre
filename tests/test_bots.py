@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-COMPOSES = sorted((RAIZ / "bots").glob("*/docker-compose.yml"))
+COMPOSES = sorted((RAIZ / "bots").glob("*/docker-compose.yml")) + [RAIZ / "plantilla-bot" / "docker-compose.yml"]
 
 try:
     import yaml
@@ -18,7 +18,7 @@ except ImportError:  # pragma: no cover
 class TestCajaAislada(unittest.TestCase):
     def test_hay_bots(self):
         self.assertIn("bruno", [c.parent.name for c in COMPOSES])
-        self.assertIn("_plantilla", [c.parent.name for c in COMPOSES])
+        self.assertIn("plantilla-bot", [c.parent.name for c in COMPOSES])
 
     def test_cada_servicio_es_una_caja_cerrada(self):
         for compose in COMPOSES:
@@ -56,7 +56,7 @@ class TestCajaAislada(unittest.TestCase):
 
 class TestEjemplosSinValores(unittest.TestCase):
     def test_env_example_vacios(self):
-        for ejemplo in (RAIZ / "bots").glob("*/*.env.example"):
+        for ejemplo in [*(RAIZ / "bots").glob("*/*.env.example"), *(RAIZ / "plantilla-bot").glob("*.env.example")]:
             for linea in ejemplo.read_text(encoding="utf-8").splitlines():
                 if linea.strip() and not linea.lstrip().startswith("#"):
                     with self.subTest(fichero=ejemplo.name, linea=linea.split("=")[0]):

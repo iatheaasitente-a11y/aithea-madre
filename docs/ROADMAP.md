@@ -1,7 +1,7 @@
 # ROADMAP · aithea-madre
 
 ## Hecho
-- Hermes, el bot de Bruno: aislado y en marcha en win1 (20-12, con su chat permitido corregido).
+- Hermes, el bot familiar: aislado y en marcha en win1 (20-12, con su chat permitido corregido).
 
 ## Ahora (P98)
 - Estándar profesional y **plantilla estándar de despliegue aislado** (abajo).
@@ -11,10 +11,10 @@
 Para un bot nuevo `<bot>` (en minúsculas, sin espacios):
 1. **Token nuevo** de @BotFather. Nunca se reutiliza otro: dos bots con el mismo token chocan con un 409.
 2. **Secretos:**
-   - se crea `C:\oficina\secretos\<bot>.env` en win1, copiando `bots/_plantilla/bot.env.example`;
+   - se crea `C:\oficina\secretos\<bot>.env` en win1, copiando `plantilla-bot/bot.env.example`;
    - se rellenan `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`;
    - el fichero nunca se sube.
-3. **Compose:** se copia `bots/_plantilla/` en `bots/<bot>/` y se cambia `BOT` por el nombre del bot en el contenedor, el volumen y la red.
+3. **Compose:** se usa `plantilla-bot/` con `BOT_SLUG=<bot>` (contenedor, volumen y red salen de ese nombre); `python plantilla-bot/verificar_bot.py` lo comprueba en solo lectura.
 4. **Tests:** `python -m unittest discover -s tests` comprueba la caja:
    - `read_only`, `cap_drop` y `no-new-privileges`;
    - usuario sin privilegios y sin puertos;
