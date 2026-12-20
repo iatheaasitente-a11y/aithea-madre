@@ -44,6 +44,7 @@ services:
     pids_limit: 128
     mem_limit: 512m
     memswap_limit: 512m
+    cpus: 1.0                       # CPU acotada, como el resto de cajas de win1
     healthcheck:
       test:
         - CMD

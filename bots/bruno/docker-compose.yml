@@ -57,6 +57,7 @@ services:
     # Tope real: 512m y el mismo valor de intercambio, así no hay swap extra.
     mem_limit: 512m
     memswap_limit: 512m
+    cpus: 1.0                        # P98: CPU acotada como el resto de cajas de win1
     # Sano: la base abre en solo lectura, o aún no existe (primer arranque).
     # No llama a Telegram y no imprime variables.
     healthcheck:
