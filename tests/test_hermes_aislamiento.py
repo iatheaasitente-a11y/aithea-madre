@@ -16,3 +16,17 @@ def test_enrutado_y_aislamiento():
     assert "HEIMDALL_OLLAMA_URL:" not in COMPOSE
     assert "HEIMDALL_OLLAMA_URL=" in EJEMPLO
     assert "HEIMDALL_HERRAMIENTAS_OFICINA=0" in EJEMPLO or "queda en 0" in EJEMPLO
+    assert "mem_limit: 512m" in COMPOSE
+    assert "memswap_limit: 512m" in COMPOSE
+    assert "read_only: true" in COMPOSE
+    assert "cap_drop:" in COMPOSE
+    assert "- ALL" in COMPOSE
+    assert 'HEIMDALL_DATABASE", ""' in COMPOSE
+    assert "mode=ro" in COMPOSE
+    assert "interval: 30s" in COMPOSE
+    orden = next(
+        linea for linea in COMPOSE.splitlines() if "import os, sqlite3, sys" in linea
+    )
+    assert "telegram" not in orden.casefold()
+    assert "token" not in orden.casefold()
+    assert "mode=ro" in orden

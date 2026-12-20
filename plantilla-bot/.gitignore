@@ -1,0 +1,3 @@
+# El fichero real vive en C:\oficina\secretos\<bot>.env
+*.env
+!bot.env.example
