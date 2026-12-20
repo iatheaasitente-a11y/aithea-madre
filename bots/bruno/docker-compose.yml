@@ -50,6 +50,8 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 128
+    mem_limit: 512m                  # P98: límites como el resto de cajas de win1
+    cpus: 1.0
 
     # Sin puertos publicados: el bot solo sale hacia Telegram (y Ollama del propio win1).
     volumes:

@@ -1,0 +1,44 @@
+# Plantilla estándar de bot aislado (ver docs/ROADMAP.md). Copia esta carpeta a bots/<bot>/ y cambia BOT.
+name: BOT
+
+services:
+  BOT:
+    image: heimdall:local
+    pull_policy: never
+    container_name: BOT
+    command: ["python", "-m", "app.bot_telegram"]
+    restart: unless-stopped
+    env_file:
+      - path: C:/oficina/secretos/BOT.env      # solo en win1, nunca en el repo
+        required: true
+    environment:
+      HEIMDALL_DATABASE: /app/data/heimdall.sqlite3
+      HEIMDALL_LLM: ${HEIMDALL_LLM:-ollama}
+      HEIMDALL_OLLAMA_URL: ${OLLAMA_DOCKER:-http://host.docker.internal:11434}
+      HEIMDALL_MODELO_TEXTO: ${HEIMDALL_MODELO_TEXTO:-qwen3:4b}
+      TZ: Europe/Madrid
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    volumes:
+      - BOT_datos:/app/data
+    networks:
+      - BOT_red
+
+networks:
+  BOT_red:
+    name: BOT_red
+
+volumes:
+  BOT_datos:
+    name: BOT_datos
