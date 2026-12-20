@@ -54,6 +54,21 @@ services:
     security_opt:
       - no-new-privileges:true
     pids_limit: 128
+    # Tope real: 512m y el mismo valor de intercambio, así no hay swap extra.
+    mem_limit: 512m
+    memswap_limit: 512m
+    # Sano: la base abre en solo lectura, o aún no existe (primer arranque).
+    # No llama a Telegram y no imprime variables.
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - 'import os, sqlite3, sys; ruta = os.environ.get("HEIMDALL_DATABASE", ""); sys.exit(0) if not ruta or not os.path.isfile(ruta) else sqlite3.connect("file:" + ruta + "?mode=ro", uri=True).execute("select 1")'
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
 
     # Sin puertos publicados: el bot solo sale hacia Telegram (y Ollama del propio win1).
     volumes:

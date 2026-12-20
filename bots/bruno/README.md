@@ -7,6 +7,9 @@ un contenedor aparte, `hermes-bruno`, en **win1**:
 - Secretos propios en `C:\oficina\secretos\bruno.env` (fuera de todo repo).
 - Red propia `hermes_bruno_red`, sin unirse a la red de la oficina.
 - Sin puertos publicados, usuario sin privilegios, disco de solo lectura.
+- Memoria acotada a 512m, sin intercambio extra.
+- Healthcheck: la base se abre en solo lectura, o el primer arranque todavía no
+  la tiene. No llama a Telegram.
 - Motor principal `qwen3:30b` (la URL va solo en `bruno.env`) y respaldo
   `qwen3:8b` en el Ollama de la propia máquina. `HEIMDALL_HERRAMIENTAS_OFICINA`
   queda en `0`: cero acceso a la oficina, a repos y a bases de otras personas.
@@ -68,7 +71,14 @@ docker compose -p hermes-bruno logs --tail 50 hermes-bruno
 
 En los logs debe salir `Heimdall escuchando en Telegram.` (el programa se llama
 Heimdall por dentro; es normal). Si falta alguna variable o el UUID no existe en
-esta base, el log lo dice y el contenedor se reinicia.
+esta base, el log lo dice y el contenedor se reinicia. `docker compose ps` debe
+mostrar `healthy`. Tras recrear el contenedor, desde la raíz del repo:
+
+```powershell
+py -3 plantilla-bot\verificar_bot.py hermes-bruno
+```
+
+Esa comprobación es de solo lectura: no abre el fichero de secretos ni imprime variables.
 
 ## Paso 4. Probar desde Telegram (con el chat ID de Thea)
 
