@@ -10,6 +10,11 @@ def test_enrutado_y_aislamiento():
     assert "HEIMDALL_MODELO_TEXTO: ${HEIMDALL_MODELO_TEXTO:-qwen3:30b}" in COMPOSE
     assert "HEIMDALL_MODELO_RESPALDO: ${HEIMDALL_MODELO_RESPALDO:-qwen3:8b}" in COMPOSE
     assert 'HEIMDALL_HERRAMIENTAS_OFICINA: "0"' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_PUBLICA: "1"' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_URL: ""' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_TIMEOUT: "5"' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_MAX_BYTES: "16384"' in COMPOSE
+    assert "HEIMDALL_BUSQUEDA_URL=" in EJEMPLO
     assert "hermes_bruno_datos:/app/data" in COMPOSE
     assert "name: hermes_bruno_red" in COMPOSE
     assert "- win1_default" not in COMPOSE

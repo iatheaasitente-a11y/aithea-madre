@@ -28,6 +28,12 @@ services:
       HEIMDALL_OLLAMA_RESPALDO_URL: http://host.docker.internal:11434
       HEIMDALL_MODELO_RESPALDO: qwen3:8b
       HEIMDALL_HERRAMIENTAS_OFICINA: "0"
+      # Búsqueda web de solo lectura. Los límites quedan fijos: un secreto no
+      # puede subirlos ni apuntar la búsqueda a la red de casa o a la oficina.
+      HEIMDALL_BUSQUEDA_PUBLICA: "1"
+      HEIMDALL_BUSQUEDA_URL: ""
+      HEIMDALL_BUSQUEDA_TIMEOUT: "5"
+      HEIMDALL_BUSQUEDA_MAX_BYTES: "16384"
       HEIMDALL_LLM_TIMEOUT: "120"
       TZ: Europe/Madrid
     extra_hosts:
