@@ -1,0 +1,20 @@
+# P95 · Voz para Hermes (opcional): notas de voz de entrada y salida con el servicio de voz LOCAL de la oficina
+# (aithea#48: faster-whisper + Piper, sin estado, en la red interna «aithea_voz», sin salida a internet).
+# Necesita la imagen heimdall:local con heimdall#38 (cliente de voz) y el servicio «voz» en marcha.
+#
+#   cd $HOME\aithea\repos\aithea-madre\bots\bruno
+#   docker compose -p hermes-bruno -f docker-compose.yml -f docker-compose.voz.yml up -d --force-recreate
+#
+# Sin este fichero Hermes sigue igual, solo con texto. El audio de Bruno no sale de win1 ni se guarda.
+services:
+  hermes-bruno:
+    environment:
+      HEIMDALL_VOZ_URL: http://voz:8770
+    networks:
+      - hermes_bruno_red
+      - aithea_voz
+
+networks:
+  aithea_voz:
+    external: true          # la crea el compose de la flota (aithea, infra/docker/flota)
+    name: aithea_voz

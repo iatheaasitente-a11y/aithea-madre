@@ -93,3 +93,23 @@ historial). Para que Bruno empiece limpio, ver «Empezar de cero» abajo.
 - **No** uses `down -v` salvo que quieras borrar los datos de Bruno.
 - Empezar de cero (borra hábitos y conversación de la prueba):
   `docker compose -p hermes-bruno down -v`, y repite los pasos 2 y 3.
+
+## Voz (P95, opcional)
+
+Hermes puede entender **notas de voz** y contestar también con voz, con el servicio de voz local de la oficina
+(faster-whisper + Piper, aithea#48). El audio de Bruno no sale de win1 y no se guarda.
+
+Hace falta:
+1. La imagen `heimdall:local` construida con heimdall#38 (cliente de voz).
+2. El servicio `voz` de la flota en marcha (red interna `aithea_voz`).
+
+Entonces:
+
+```powershell
+cd $HOME\aithea\repos\aithea-madre\bots\bruno
+docker compose -p hermes-bruno -f docker-compose.yml -f docker-compose.voz.yml up -d --force-recreate
+```
+
+Sin `docker-compose.voz.yml`, Hermes sigue igual, solo con texto; si le mandan una nota de voz, contesta que aún
+no está activa.
+
