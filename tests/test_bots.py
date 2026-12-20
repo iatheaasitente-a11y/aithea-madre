@@ -52,6 +52,8 @@ class TestCajaAislada(unittest.TestCase):
             with self.subTest(bot=compose.parent.name):
                 self.assertNotIn("heimdall-datos", texto)
                 self.assertNotIn("win1_default", texto)
+                self.assertNotIn("aithea_voz", texto)          # P101: el anexo de voz no se activa en los bots
+                self.assertNotRegex(texto, r"(?m)^\s*external:\s*true")   # ninguna red ajena: cada bot, la suya
 
 
 class TestEjemplosSinValores(unittest.TestCase):

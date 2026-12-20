@@ -15,7 +15,7 @@ Para un bot nuevo `<bot>` (en minúsculas, sin espacios):
    - se rellenan `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`;
    - el fichero nunca se sube.
 3. **Compose:** se usa `plantilla-bot/` con `BOT_SLUG=<bot>` (contenedor, volumen y red salen de ese nombre); `python plantilla-bot/verificar_bot.py` lo comprueba en solo lectura.
-4. **Tests:** `python -m unittest discover -s tests` comprueba la caja:
+4. **Tests:** `python -m pytest -q` comprueba la caja:
    - `read_only`, `cap_drop` y `no-new-privileges`;
    - usuario sin privilegios y sin puertos;
    - límites de memoria, CPU y pids;

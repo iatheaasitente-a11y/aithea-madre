@@ -9,5 +9,5 @@
 | [`docs/`](docs/) | Arquitectura, ROADMAP, hardware y software |
 | [`tests/`](tests/) | Tests de que cada bot cumple la caja aislada |
 
-- **Calidad:** `python -m unittest discover -s tests -v` · `gitleaks git .` (o `pre-commit install`).
+- **Calidad:** `python -m pytest -q` (los tests de aislamiento son de pytest) · `gitleaks git .` (o `pre-commit install`).
 - **Reglas:** solo Thea fusiona (P84). Los secretos, solo en `C:\oficina\secretos\<bot>.env` de win1. Cada bot tiene su base de datos, su red y su token. Más detalle en [`CLAUDE.md`](CLAUDE.md), [`docs/ROADMAP.md`](docs/ROADMAP.md) y [`CHANGELOG.md`](CHANGELOG.md).
