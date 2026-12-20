@@ -31,6 +31,12 @@ def test_contrato_de_aislamiento():
     assert "mem_limit: 512m" in COMPOSE
     assert "memswap_limit: 512m" in COMPOSE
     assert 'HEIMDALL_HERRAMIENTAS_OFICINA: "0"' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_PUBLICA: "1"' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_URL: ""' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_TIMEOUT: "5"' in COMPOSE
+    assert 'HEIMDALL_BUSQUEDA_MAX_BYTES: "16384"' in COMPOSE
+    assert 'HEIMDALL_HERRAMIENTAS_OFICINA: "0"' in HERMES
+    assert 'HEIMDALL_BUSQUEDA_URL: ""' in HERMES
     assert "HEIMDALL_LLM: ollama" in COMPOSE
     assert "HEIMDALL_MODELO_TEXTO: qwen3:30b" in COMPOSE
     assert "HEIMDALL_MODELO_RESPALDO: qwen3:8b" in COMPOSE

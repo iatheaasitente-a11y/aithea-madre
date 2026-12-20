@@ -19,6 +19,10 @@ se sube a git, no se imprime y no se pega en issues ni en chats.
   `host.docker.internal` (el Ollama de win1, la máquina del contenedor).
 - `HEIMDALL_HERRAMIENTAS_OFICINA` forzada a `0`, aunque el fichero de secretos
   diga otra cosa.
+- Búsqueda web de solo lectura. El compose fija
+  `HEIMDALL_BUSQUEDA_TIMEOUT`, `HEIMDALL_BUSQUEDA_MAX_BYTES` y deja
+  `HEIMDALL_BUSQUEDA_URL` vacía. Un secreto no puede apuntarla a la red de
+  casa ni a la oficina. No hay claves ni APIs de pago.
 - La URL del Ollama de win3 no está en el repo. El programa solo acepta
   `localhost`, `host.docker.internal` o una IP de la red de casa. El nombre
   `win3` no sirve en esa variable: escríbela en el fichero de secretos.

@@ -13,6 +13,9 @@ un contenedor aparte, `hermes-bruno`, en **win1**:
 - Motor principal `qwen3:30b` (la URL va solo en `bruno.env`) y respaldo
   `qwen3:8b` en el Ollama de la propia máquina. `HEIMDALL_HERRAMIENTAS_OFICINA`
   queda en `0`: cero acceso a la oficina, a repos y a bases de otras personas.
+- Búsqueda web de solo lectura con tiempo y tamaño fijos en el compose.
+  `HEIMDALL_BUSQUEDA_URL` queda vacía, así un secreto no puede dirigirla a la
+  red de casa ni a la oficina. No hay claves ni APIs de pago.
 
 Primero se prueba con el chat ID de Thea y después se cambia al de Bruno.
 
