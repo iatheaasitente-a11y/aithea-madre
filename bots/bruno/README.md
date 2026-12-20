@@ -7,6 +7,9 @@ un contenedor aparte, `hermes-bruno`, en **win1**:
 - Secretos propios en `C:\oficina\secretos\bruno.env` (fuera de todo repo).
 - Red propia `hermes_bruno_red`, sin unirse a la red de la oficina.
 - Sin puertos publicados, usuario sin privilegios, disco de solo lectura.
+- Motor principal `qwen3:30b` (la URL va solo en `bruno.env`) y respaldo
+  `qwen3:8b` en el Ollama de la propia máquina. `HEIMDALL_HERRAMIENTAS_OFICINA`
+  queda en `0`: cero acceso a la oficina, a repos y a bases de otras personas.
 
 Primero se prueba con el chat ID de Thea y después se cambia al de Bruno.
 
