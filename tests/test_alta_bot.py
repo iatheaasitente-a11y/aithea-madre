@@ -36,3 +36,11 @@ def test_lista_de_comprobacion_en_el_readme():
 
 def test_sin_secretos_ni_ips():
     assert not re.search(r"(?:\d{1,3}\.){3}\d{1,3}|ghp_|github_pat_|xoxb-|sk-", ALTA)
+
+
+def test_revision_grok_exit_entero_y_sin_tty():
+    # «exit» recibe un entero: el informe va a Out-Host y la función devuelve solo el código
+    assert "| Out-Host" in ALTA
+    assert "return [int]$LASTEXITCODE" in ALTA
+    # sin TTY, la salida del chatbot (con el identificador) va a la variable y no a la consola
+    assert "run --rm --no-deps -T bot" in ALTA

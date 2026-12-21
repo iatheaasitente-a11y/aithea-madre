@@ -30,8 +30,9 @@ $env:BOT_SLUG = $Slug
 
 function Verificar {
     $py = (Get-Command py -ErrorAction SilentlyContinue)
-    if ($py) { & py -3 (Join-Path $aqui 'verificar_bot.py') $proyecto } else { & python (Join-Path $aqui 'verificar_bot.py') $proyecto }
-    return $LASTEXITCODE
+    # El informe va a la pantalla (Out-Host); la función devuelve SOLO el código de salida, para que «exit» reciba un entero.
+    if ($py) { & py -3 (Join-Path $aqui 'verificar_bot.py') $proyecto | Out-Host } else { & python (Join-Path $aqui 'verificar_bot.py') $proyecto | Out-Host }
+    return [int]$LASTEXITCODE
 }
 
 if ($Comprobar) { exit (Verificar) }
@@ -54,7 +55,7 @@ Push-Location $aqui
 try {
     if (Select-String -Path $fichero -Pattern '^HEIMDALL_USUARIO_ID=\s*$' -Quiet) {
         # El identificador va directo al fichero de secretos: no pasa por la pantalla ni por un log.
-        $salida = docker compose -p $proyecto run --rm --no-deps bot sh -c 'echo /salir | python -m app.chatbot --database "$HEIMDALL_DATABASE"' 2>$null | Out-String
+        $salida = docker compose -p $proyecto run --rm --no-deps -T bot sh -c 'echo /salir | python -m app.chatbot --database "$HEIMDALL_DATABASE"' 2>$null | Out-String
         $id = [regex]::Match($salida, '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}').Value
         if (-not $id) { throw 'No se pudo crear el usuario de la base (mira «docker compose logs»).' }
         $texto = [IO.File]::ReadAllText($fichero) -replace '(?m)^HEIMDALL_USUARIO_ID=\s*$', "HEIMDALL_USUARIO_ID=$id"
