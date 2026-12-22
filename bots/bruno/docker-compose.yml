@@ -39,6 +39,8 @@ services:
       HEIMDALL_MODELO_RESPALDO: ${HEIMDALL_MODELO_RESPALDO:-qwen3:8b}
       # Hermes no tiene puente a la oficina ni a repos. La bandera queda en 0.
       HEIMDALL_HERRAMIENTAS_OFICINA: "0"
+      # P106: identidad propia. Hermes dice que es Hermes y nunca que es Heimdall.
+      HEIMDALL_ASISTENTE: hermes
       # Búsqueda web de solo lectura. Los límites quedan fijos: un secreto no
       # puede subirlos ni apuntar la búsqueda a la red de casa o a la oficina.
       HEIMDALL_BUSQUEDA_PUBLICA: "1"
