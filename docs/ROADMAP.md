@@ -34,3 +34,6 @@ Para un bot nuevo `<bot>` (en minúsculas, sin espacios):
 
 ## Ideas
 - Un script `nuevo-bot.ps1` que haga los pasos 2 a 4 sin tocar secretos ajenos.
+
+## Documentación ampliada
+- [hoja-de-ruta-flota-2026-12.md](hoja-de-ruta-flota-2026-12.md) — Arquitectura de bots individuales vs escalado futuro, personalización desde `alta.ps1`, checklist de privacidad (0 PII) e integración con `metricas-bot.json` (dic 2026).
