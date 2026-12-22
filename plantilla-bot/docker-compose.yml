@@ -56,7 +56,15 @@ services:
         - CMD
         - python
         - -c
-        - 'import os, sqlite3, sys; ruta = os.environ.get("HEIMDALL_DATABASE", ""); sys.exit(0) if not ruta or not os.path.isfile(ruta) else sqlite3.connect("file:" + ruta + "?mode=ro", uri=True).execute("select 1")'
+        - |
+          import os, sqlite3, sys
+          from pathlib import Path
+          ruta = os.environ.get("HEIMDALL_DATABASE", "")
+          if not ruta or not os.path.isfile(ruta):
+              sys.exit(0)
+          fila = sqlite3.connect(Path(ruta).resolve().as_uri() + "?mode=ro", uri=True).execute("pragma quick_check").fetchone()
+          if fila != ("ok",):
+              raise sqlite3.DatabaseError("base danada")
       interval: 30s
       timeout: 10s
       retries: 3

@@ -41,6 +41,8 @@ services:
       HEIMDALL_HERRAMIENTAS_OFICINA: "0"
       # P106: identidad propia. Hermes dice que es Hermes y nunca que es Heimdall.
       HEIMDALL_ASISTENTE: hermes
+      # Contadores técnicos para el semáforo. Cero texto de chat.
+      HEIMDALL_METRICAS_RUTA: /metricas/hermes/metricas-bot.json
       # Búsqueda web de solo lectura. Los límites quedan fijos: un secreto no
       # puede subirlos ni apuntar la búsqueda a la red de casa o a la oficina.
       HEIMDALL_BUSQUEDA_PUBLICA: "1"
@@ -73,7 +75,15 @@ services:
         - CMD
         - python
         - -c
-        - 'import os, sqlite3, sys; ruta = os.environ.get("HEIMDALL_DATABASE", ""); sys.exit(0) if not ruta or not os.path.isfile(ruta) else sqlite3.connect("file:" + ruta + "?mode=ro", uri=True).execute("select 1")'
+        - |
+          import os, sqlite3, sys
+          from pathlib import Path
+          ruta = os.environ.get("HEIMDALL_DATABASE", "")
+          if not ruta or not os.path.isfile(ruta):
+              sys.exit(0)
+          fila = sqlite3.connect(Path(ruta).resolve().as_uri() + "?mode=ro", uri=True).execute("pragma quick_check").fetchone()
+          if fila != ("ok",):
+              raise sqlite3.DatabaseError("base danada")
       interval: 30s
       timeout: 10s
       retries: 3
@@ -83,6 +93,9 @@ services:
     volumes:
       # Base de datos propia de Bruno. Nunca el volumen heimdall-datos de Thea.
       - hermes_bruno_datos:/app/data
+      # Mismo volumen que el proyecto compose win1. Escritura: el emisor
+      # deja hermes/metricas-bot.json. La página y el latido lo montan en solo lectura.
+      - metricas-bots:/metricas
     networks:
       - hermes_bruno_red
 
@@ -95,3 +108,6 @@ networks:
 volumes:
   hermes_bruno_datos:
     name: hermes_bruno_datos
+  metricas-bots:
+    name: win1_metricas-bots
+    external: true
