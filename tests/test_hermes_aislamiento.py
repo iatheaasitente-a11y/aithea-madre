@@ -35,3 +35,8 @@ def test_enrutado_y_aislamiento():
     assert "telegram" not in orden.casefold()
     assert "token" not in orden.casefold()
     assert "mode=ro" in orden
+
+
+def test_hermes_tiene_su_identidad():
+    """P106: el mismo código que Heimdall, pero se presenta como Hermes."""
+    assert "HEIMDALL_ASISTENTE: hermes" in COMPOSE
