@@ -34,6 +34,31 @@ contenedor, la red y el volumen. No uses un nombre de persona ni un
 identificador numérico. En los ejemplos el slug es `casa`: el contenedor se
 llama `bot-casa`, la red `bot_casa_red` y el volumen `bot_casa_datos`.
 
+## Alta rápida (P104)
+
+`plantilla-bot\alta.ps1 -Slug casa` hace los pasos de abajo en orden y se para cuando hace falta una
+persona:
+
+1. La primera vez crea `C:\oficina\secretos\casa.env` desde el ejemplo y para. Thea lo rellena en win1.
+2. La segunda vez crea el usuario de la base y guarda su identificador en el fichero de secretos, sin
+   mostrarlo. Después arranca el bot y pasa `verificar_bot.py`. Sale con 0 solo si el bot queda sano y
+   aislado.
+
+`alta.ps1 -Slug casa -Comprobar` repite solo la comprobación.
+
+## Lista de comprobación antes de dar el bot
+
+- [ ] Slug sin nombre de persona ni números largos. Contenedor `bot-<slug>`, red `bot_<slug>_red`,
+      volumen `bot_<slug>_datos`.
+- [ ] Bot de Telegram nuevo (nunca el de la oficina ni el de otro bot) y un solo chat permitido.
+- [ ] Secretos solo en `C:\oficina\secretos\<slug>.env` de win1: no se suben, no se imprimen, no se
+      pegan en chats.
+- [ ] `verificar_bot.py bot-<slug>` termina en 0: sano, solo lectura, 512m, sin privilegios, sin puertos,
+      red propia, oficina apagada y Ollama de win1 y win3 alcanzables.
+- [ ] Sin `win1_default`, sin `aithea_voz` y sin oficina-mcp: ni red, ni URL, ni token.
+- [ ] Una nota corta al bot desde el chat permitido responde. Si escribe otro chat, no responde.
+- [ ] La copia de su base se hace en win1, como la de Heimdall.
+
 ## Pasos
 
 Hacen falta Docker en win1 y la imagen `heimdall:local`. Si
