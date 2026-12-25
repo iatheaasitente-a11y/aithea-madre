@@ -60,6 +60,13 @@ class TestCajaAislada(unittest.TestCase):
                     if isinstance(volumen, dict) and volumen.get("external"):
                         self.assertEqual(nombre, "metricas-bots")
                         self.assertEqual(volumen.get("name"), "win1_metricas-bots")
+                for servicio in (datos.get("services") or {}).values():
+                    for montaje in servicio.get("volumes") or []:
+                        if isinstance(montaje, dict) and montaje.get("source") == "metricas-bots":
+                            self.assertEqual(montaje.get("target"), "/metricas/hermes")
+                            self.assertEqual((montaje.get("volume") or {}).get("subpath"), "hermes")
+                        elif isinstance(montaje, str):
+                            self.assertNotIn("metricas-bots:/metricas", montaje)
 
 
 class TestEjemplosSinValores(unittest.TestCase):

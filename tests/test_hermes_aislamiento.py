@@ -16,8 +16,11 @@ def test_enrutado_y_aislamiento():
     assert 'HEIMDALL_BUSQUEDA_MAX_BYTES: "16384"' in COMPOSE
     assert "HEIMDALL_BUSQUEDA_URL=" in EJEMPLO
     assert "hermes_bruno_datos:/app/data" in COMPOSE
-    assert "metricas-bots:/metricas" in COMPOSE
+    assert "metricas-bots:/metricas" not in COMPOSE
     assert "metricas-bots:/metricas:ro" not in COMPOSE
+    assert "source: metricas-bots" in COMPOSE
+    assert "target: /metricas/hermes" in COMPOSE
+    assert "subpath: hermes" in COMPOSE
     assert "HEIMDALL_METRICAS_RUTA: /metricas/hermes/metricas-bot.json" in COMPOSE
     assert "name: win1_metricas-bots" in COMPOSE
     assert "name: hermes_bruno_red" in COMPOSE

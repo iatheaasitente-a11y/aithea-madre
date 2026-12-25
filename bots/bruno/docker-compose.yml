@@ -93,9 +93,12 @@ services:
     volumes:
       # Base de datos propia de Bruno. Nunca el volumen heimdall-datos de Thea.
       - hermes_bruno_datos:/app/data
-      # Mismo volumen que el proyecto compose win1. Escritura: el emisor
-      # deja hermes/metricas-bot.json. La página y el latido lo montan en solo lectura.
-      - metricas-bots:/metricas
+      # Solo el subdirectorio hermes del volumen compartido. No ve el resto.
+      - type: volume
+        source: metricas-bots
+        target: /metricas/hermes
+        volume:
+          subpath: hermes
     networks:
       - hermes_bruno_red
 
