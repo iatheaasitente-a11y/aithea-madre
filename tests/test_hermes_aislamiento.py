@@ -16,6 +16,13 @@ def test_enrutado_y_aislamiento():
     assert 'HEIMDALL_BUSQUEDA_MAX_BYTES: "16384"' in COMPOSE
     assert "HEIMDALL_BUSQUEDA_URL=" in EJEMPLO
     assert "hermes_bruno_datos:/app/data" in COMPOSE
+    assert "metricas-bots:/metricas" not in COMPOSE
+    assert "metricas-bots:/metricas:ro" not in COMPOSE
+    assert "source: metricas-bots" in COMPOSE
+    assert "target: /metricas/hermes" in COMPOSE
+    assert "subpath: hermes" in COMPOSE
+    assert "HEIMDALL_METRICAS_RUTA: /metricas/hermes/metricas-bot.json" in COMPOSE
+    assert "name: win1_metricas-bots" in COMPOSE
     assert "name: hermes_bruno_red" in COMPOSE
     assert "- win1_default" not in COMPOSE
     assert "HEIMDALL_OLLAMA_URL:" not in COMPOSE
@@ -29,12 +36,13 @@ def test_enrutado_y_aislamiento():
     assert 'HEIMDALL_DATABASE", ""' in COMPOSE
     assert "mode=ro" in COMPOSE
     assert "interval: 30s" in COMPOSE
-    orden = next(
-        linea for linea in COMPOSE.splitlines() if "import os, sqlite3, sys" in linea
-    )
+    lineas = COMPOSE.splitlines()
+    inicio = next(i for i, linea in enumerate(lineas) if "import os, sqlite3, sys" in linea)
+    orden = "\n".join(lineas[inicio : inicio + 8])
     assert "telegram" not in orden.casefold()
     assert "token" not in orden.casefold()
     assert "mode=ro" in orden
+    assert "pragma quick_check" in orden
 
 
 def test_hermes_tiene_su_identidad():

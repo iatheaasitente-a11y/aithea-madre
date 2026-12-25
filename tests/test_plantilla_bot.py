@@ -15,11 +15,22 @@ PROHIBIDO = re.compile(r"(?:\d{1,3}\.){3}\d{1,3}|\b\d{6,}\b|ghp_|github_pat_|xox
 
 
 def _orden_salud(texto: str) -> str:
-    for linea in texto.splitlines():
-        if "import os, sqlite3, sys" in linea:
-            inicio = linea.index("'") + 1
-            return linea[inicio : linea.rindex("'")]
-    raise AssertionError("falta la orden del healthcheck")
+    """El programa del healthcheck, sea una línea entre comillas o un bloque."""
+    marca = "import os, sqlite3, sys"
+    if marca not in texto:
+        raise AssertionError("falta la orden del healthcheck")
+    crudo = texto[texto.index(marca) :].splitlines()
+    prefijo = texto[: texto.index(marca)].splitlines()[-1]
+    base = len(prefijo) - len(prefijo.lstrip(" "))
+    orden = [crudo[0].strip().strip("'")]
+    for linea in crudo[1:]:
+        if not linea.strip():
+            break
+        espacios = len(linea) - len(linea.lstrip(" "))
+        if espacios < base:
+            break
+        orden.append(linea[base:])
+    return "\n".join(orden)
 
 
 def test_contrato_de_aislamiento():

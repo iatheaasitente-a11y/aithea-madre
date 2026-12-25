@@ -49,11 +49,24 @@ class TestCajaAislada(unittest.TestCase):
     def test_no_comparte_datos_con_heimdall_de_thea(self):
         for compose in COMPOSES:
             texto = re.sub(r"#.*", "", compose.read_text(encoding="utf-8"))     # sin comentarios
+            datos = yaml.safe_load(texto)
             with self.subTest(bot=compose.parent.name):
                 self.assertNotIn("heimdall-datos", texto)
                 self.assertNotIn("win1_default", texto)
                 self.assertNotIn("aithea_voz", texto)          # P101: el anexo de voz no se activa en los bots
-                self.assertNotRegex(texto, r"(?m)^\s*external:\s*true")   # ninguna red ajena: cada bot, la suya
+                for red in (datos.get("networks") or {}).values():
+                    self.assertFalse(red.get("external"))      # ninguna red ajena: cada bot, la suya
+                for nombre, volumen in (datos.get("volumes") or {}).items():
+                    if isinstance(volumen, dict) and volumen.get("external"):
+                        self.assertEqual(nombre, "metricas-bots")
+                        self.assertEqual(volumen.get("name"), "win1_metricas-bots")
+                for servicio in (datos.get("services") or {}).values():
+                    for montaje in servicio.get("volumes") or []:
+                        if isinstance(montaje, dict) and montaje.get("source") == "metricas-bots":
+                            self.assertEqual(montaje.get("target"), "/metricas/hermes")
+                            self.assertEqual((montaje.get("volume") or {}).get("subpath"), "hermes")
+                        elif isinstance(montaje, str):
+                            self.assertNotIn("metricas-bots:/metricas", montaje)
 
 
 class TestEjemplosSinValores(unittest.TestCase):
